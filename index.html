@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messy Muse – Graphic Design, Branding & Photography</title>
+<meta name="description" content="Messy Muse is a creative studio offering graphic design, branding, photography and social media design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== EDIT COLORS HERE ===== */
+  :root {
+    --white: #FFFFFF;
+    --paper: #F6F5F4;     /* soft grey for cards */
+    --ink: #161213;       /* text */
+    --muted: #6B6566;
+    --red: #E42A1E;       /* main accent */
+    --red-dark: #BF1E14;
+    --line: #E6E3E1;
+    --radius: 1.5rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--ink); font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 6rem 0 0; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  h2 { font-size: clamp(2.25rem, 6vw, 4rem); }
+  .sub { color: var(--muted); max-width: 32rem; margin-top: 1rem; }
+  .red { color: var(--red); }
+
+  /* ===== NAV ===== */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; gap: 1rem; }
+  .logo { font-weight: 800; letter-spacing: -0.03em; text-decoration: none; font-size: 1.2rem; }
+  .logo i { font-style: normal; color: var(--red); }
+  nav { display: flex; gap: .25rem; border: 1px solid var(--line); border-radius: 999px; padding: .25rem; }
+  nav a { text-decoration: none; padding: .45rem 1rem; border-radius: 999px; font-size: .95rem; font-weight: 500; }
+  nav a:hover { background: var(--paper); }
+  .btn { display: inline-flex; align-items: center; gap: .75rem; padding: .35rem .35rem .35rem 1.25rem; border-radius: 999px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 600; transition: background .2s; }
+  .btn:hover { background: var(--red-dark); }
+  .btn .arrow { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--white); color: var(--red); display: grid; place-items: center; font-size: 1.1rem; }
+  .btn.ghost { background: var(--paper); color: var(--ink); }
+  .btn.ghost:hover { background: var(--line); }
+  .btn.ghost .arrow { background: var(--ink); color: var(--white); }
+
+  /* ===== HERO ===== */
+  .hero { padding-top: 4rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; align-items: stretch; }
+  .hero-main { background: var(--paper); border-radius: var(--radius); padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; }
+  .hero h1 { font-size: clamp(2.75rem, 7.5vw, 6rem); }
+  .hero p { color: var(--muted); max-width: 30rem; margin-top: 1.5rem; font-size: 1.15rem; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .hero-photo { border-radius: var(--radius); background: var(--red); position: relative; overflow: hidden; min-height: 26rem; }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .avail { position: absolute; left: 1rem; bottom: 1rem; background: var(--white); border-radius: 999px; padding: .5rem 1rem; font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+  .avail::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: #25A244; }
+
+  /* ===== SERVICES ===== */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+  .svc { border-radius: var(--radius); padding: 1.5rem; min-height: 15rem; display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); }
+  .svc:nth-child(2), .svc:nth-child(3) { background: var(--red); color: var(--white); }
+  .svc:nth-child(3), .svc:nth-child(2) { background: var(--red); }
+  .svc h3 { font-size: 1.6rem; }
+  .svc p { font-size: .95rem; opacity: .8; }
+
+  /* ===== WORK ===== */
+  .work-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; }
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 2rem; }
+  .filters button { font: inherit; font-weight: 500; padding: .55rem 1.25rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); cursor: pointer; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .card { text-decoration: none; display: block; }
+  .card[hidden] { display: none; }
+  .thumb { aspect-ratio: 4/5; border-radius: var(--radius); background: var(--paper); position: relative; overflow: hidden; display: grid; place-items: center; color: var(--muted); font-weight: 600; transition: transform .25s; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card:nth-child(3n+2) .thumb { background: var(--red); color: rgba(255,255,255,.8); }
+  .card:hover .thumb { transform: translateY(-4px); }
+  .card h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin-top: 1rem; }
+  .card .meta { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+  .tag { position: absolute; top: 1rem; left: 1rem; background: var(--white); color: var(--ink); border-radius: 999px; padding: .25rem .8rem; font-size: .8rem; font-weight: 600; }
+
+  /* ===== ABOUT ===== */
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; }
+  .about-photo { border-radius: var(--radius); background: var(--paper); min-height: 28rem; position: relative; overflow: hidden; }
+  .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .about-text { background: var(--paper); border-radius: var(--radius); padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .about-text p { font-size: 1.25rem; max-width: 36rem; }
+  .skills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .skills li { background: var(--white); border-radius: 999px; padding: .4rem 1rem; font-weight: 500; font-size: .95rem; }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--red); color: var(--white); border-radius: var(--radius); padding: 4rem 3rem; margin-top: 6rem; }
+  .contact h2 { max-width: 14ch; }
+  .contact a.mail { display: inline-block; margin-top: 2rem; font-size: clamp(1.4rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; text-decoration-thickness: 3px; text-underline-offset: 8px; word-break: break-all; }
+  .links { margin-top: 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; font-weight: 600; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .work { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 560px) {
+    section { padding-top: 4rem; }
+    .hero-main, .about-text, .contact { padding: 1.75rem; }
+    .services, .work { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Messy<i>Muse</i></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Start a project <span class="arrow" aria-hidden="true">&#8599;</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div>
+          <h1>Design that makes your brand <span class="red">impossible to miss.</span></h1>
+          <p>Graphic design, photography and social media creatives for brands that want to look sharp and stay consistent.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#work">View my work <span class="arrow" aria-hidden="true">&#8599;</span></a>
+          <a class="btn ghost" href="#contact">Get in touch <span class="arrow" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+      <!-- Replace with your photo: <img src="images/hero.jpg" alt="Your name"> -->
+      <div class="hero-photo">
+        <!-- <img src="images/hero.jpg" alt="Portrait of the designer"> -->
+        <div class="avail">Available for new projects</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WORK (client reference) ===== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="work-head">
+        <div>
+          <h2>Selected work</h2>
+          <p class="sub">A look at past projects. Tap any project to see the full case study.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="branding" aria-pressed="false">Branding</button>
+        <button type="button" data-filter="graphics" aria-pressed="false">Graphics</button>
+        <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
+        <button type="button" data-filter="social" aria-pressed="false">Social media</button>
+      </div>
+
+      <!--
+        HOW TO EDIT A PROJECT CARD
+        1. data-cat = branding | graphics | photography | social
+        2. href = link to your Behance project (or a page you make)
+        3. Replace the text inside .thumb with: <img src="images/yourfile.webp" alt="Describe the work">
+        4. Change the title and the client/year line.
+        Copy a whole <a class="card"> block to add more.
+      -->
+      <div class="work" id="work-grid">
+
+        <a class="card" data-cat="branding" href="https://www.behance.net/your-username" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">Branding</span>Image 1</div>
+          <h3>Project name</h3>
+          <p class="meta">Client name &middot; 2026</p>
+        </a>
+
+        <a class="card" data-cat="graphics" href="https://www.behance.net/your-username" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">Graphics</span>Image 2</div>
+          <h3>Project name</h3>
+          <p class="meta">Client name &middot; 2026</p>
+        </a>
+
+        <a class="card" data-cat="photography" href="https://www.behance.net/your-username" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">Photography</span>Image 3</div>
+          <h3>Project name</h3>
+          <p class="meta">Client name &middot; 2026</p>
+        </a>
+
+        <a class="card" data-cat="social" href="https://www.behance.net/your-username" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">Social media</span>Image 4</div>
+          <h3>Project name</h3>
+          <p class="meta">Client name &middot; 2025</p>
+        </a>
+
+        <a class="card" data-cat="branding" href="https://www.behance.net/your-username" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">Branding</span>Image 5</div>
+          <h3>Project name</h3>
+          <p class="meta">Client name &middot; 2025</p>
+        </a>
+
+        <a class="card" data-cat="photography" href="https://www.behance.net/your-username" target="_blank" rel="noopener">
+          <div class="thumb"><span class="tag">Photography</span>Image 6</div>
+          <h3>Project name</h3>
+          <p class="meta">Client name &middot; 2025</p>
+        </a>
+
+      </div>
+      <p class="sub"><a href="https://www.behance.net/your-username" target="_blank" rel="noopener">See every project on Behance &#8599;</a></p>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="wrap">
+      <h2>What I can do for you</h2>
+      <div class="services">
+        <div class="svc"><h3>Branding</h3><p>Logos and visual identities that feel right and stay consistent everywhere.</p></div>
+        <div class="svc"><h3>Graphic design</h3><p>Posters, packaging, menus, flyers and print-ready layouts.</p></div>
+        <div class="svc"><h3>Photography</h3><p>Clean, styled photos for products, people and events.</p></div>
+        <div class="svc"><h3>Social media</h3><p>Posts, covers and templates that keep your feed on brand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <!-- <img src="images/about.jpg" alt="..."> goes inside this box -->
+        <div class="about-photo"></div>
+        <div class="about-text">
+          <div>
+            <h2>About</h2>
+          </div>
+          <p>Write two or three short sentences here: who you are, where you're based, and what kind of projects you love working on.</p>
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Illustrator</li><li>Photoshop</li><li>Lightroom</li><li>Branding</li><li>Layout</li><li>Photography</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <div class="wrap">
+    <section class="contact" id="contact" style="padding-top:4rem">
+      <h2>Let's make something good.</h2>
+      <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="links">
+        <a href="https://www.behance.net/your-username" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.instagram.com/your-username" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/your-username" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Messy Muse</div>
+</footer>
+
+<script>
+  // Work filter
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#work-grid .card');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    const f = btn.dataset.filter;
+    cards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
+  }));
+</script>
+</body>
+</html>
