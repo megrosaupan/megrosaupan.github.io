@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Messy Muse – Graphic Design, Branding & Photography</title>
 <meta name="description" content="Messy Muse is a creative studio offering graphic design, branding, photography and social media design.">
@@ -112,6 +113,20 @@
     .services, .work { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  /* ===== DARK MODE ===== */
+[data-theme="dark"] {
+  --white: #121011; --paper: #1E1B1C; --ink: #F5F3F2;
+  --muted: #A39D9E; --line: #2E2A2B; --red: #FF4A3D; --red-dark: #E0372B;
+}
+[data-theme="dark"] header { background: rgba(18,16,17,.92); }
+[data-theme="dark"] .btn { color: #fff; }
+[data-theme="dark"] .btn .arrow { background: #fff; color: var(--red); }
+[data-theme="dark"] .btn.ghost { color: var(--ink); }
+[data-theme="dark"] .btn.ghost .arrow { background: var(--ink); color: var(--white); }
+[data-theme="dark"] .svc:nth-child(2), [data-theme="dark"] .svc:nth-child(3), [data-theme="dark"] .contact { color: #fff; }
+
+.theme-toggle { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; }
+.theme-toggle:hover { border-color: var(--ink); }
 </style>
 </head>
 <body>
@@ -125,6 +140,7 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
     <a class="btn" href="#contact">Start a project <span class="arrow" aria-hidden="true">&#8599;</span></a>
   </div>
 </header>
@@ -280,6 +296,17 @@
     const f = btn.dataset.filter;
     cards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
   }));
+</script>
+  <script>
+  const themeBtn = document.getElementById('theme-toggle');
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeBtn.innerHTML = t === 'dark' ? '&#9788;' : '&#9790;';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 </script>
 </body>
 </html>
