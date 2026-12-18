@@ -124,6 +124,13 @@
 [data-theme="dark"] .btn.ghost { color: var(--ink); }
 [data-theme="dark"] .btn.ghost .arrow { background: var(--ink); color: var(--white); }
 [data-theme="dark"] .svc:nth-child(2), [data-theme="dark"] .svc:nth-child(3), [data-theme="dark"] .contact { color: #fff; }
+  /* ===== SMOOTH THEME SWITCH ===== */
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after { transition: none !important; }
+}
 
 .theme-toggle { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; }
 .theme-toggle:hover { border-color: var(--ink); }
@@ -305,7 +312,12 @@
     themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     try { localStorage.setItem('theme', t); } catch (e) {}
   }
-  themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+themeBtn.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.classList.add('theme-fade');
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  setTimeout(() => root.classList.remove('theme-fade'), 700);
+});
   setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 </script>
 </body>
