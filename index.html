@@ -134,6 +134,13 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 
 .theme-toggle { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; }
 .theme-toggle:hover { border-color: var(--ink); }
+  /* ===== DARK MODE FIXES ===== */
+.filters button { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--white); }
+[data-theme="dark"] .filters button { border-color: #4A4445; }
+
+.btn.ghost { background: var(--white); border: 1px solid var(--line); }
+[data-theme="dark"] .btn.ghost { background: var(--line); border-color: #4A4445; }
 </style>
 </head>
 <body>
